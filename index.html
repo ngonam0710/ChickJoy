@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCDono Việt Nam — Gà Giòn Hạnh Phúc, Mỳ Ý Tuyệt Vời</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <!-- Fixed Header -->
+  <header class="site-header" id="siteHeader">
+    <!-- Top Angled Yellow Utility Bar (Desktop) -->
+    <div class="header-top-wrap">
+      <div class="header-top-yellow">
+        <div class="lang-switcher" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="vi" id="langVi">
+            <span class="flag-icon flag-vn" aria-hidden="true">★</span>
+            <span>VN</span>
+          </button>
+          <span class="lang-sep">|</span>
+          <button type="button" class="lang-btn" data-lang="en" id="langEn">
+            <span class="flag-icon flag-en" aria-hidden="true">🇬🇧</span>
+            <span>EN</span>
+          </button>
+        </div>
+
+        <div class="account-links" id="accountLinks">
+          <span class="customer-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+          <button type="button" class="auth-link" data-auth="register" data-i18n="register">ĐĂNG KÝ</button>
+          <span class="auth-sep">/</span>
+          <button type="button" class="auth-link" data-auth="login" data-i18n="login">ĐĂNG NHẬP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Red Navigation Bar -->
+    <div class="header-main">
+      <div class="header-inner">
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Mở menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <a href="#top" class="brand-logo" aria-label="Logo MCDono">
+          <svg class="mascot-svg" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+            <circle cx="32" cy="34" r="24" fill="#fff"/>
+            <!-- Cute Chick Comb -->
+            <path d="M26 15c0-5 5-7 7-3 2-5 8-3 7 3 3-2 6 2 3 5H24c-3-3 0-7 2-5z" fill="#e31837"/>
+            <!-- Chick Face -->
+            <circle cx="32" cy="36" r="18" fill="#ffc522"/>
+            <circle cx="25" cy="34" r="2.8" fill="#2b1708"/>
+            <circle cx="39" cy="34" r="2.8" fill="#2b1708"/>
+            <circle cx="26" cy="33" r="1" fill="#fff"/>
+            <circle cx="40" cy="33" r="1" fill="#fff"/>
+            <ellipse cx="20" cy="38" rx="3" ry="1.8" fill="#ff758f"/>
+            <ellipse cx="44" cy="38" rx="3" ry="1.8" fill="#ff758f"/>
+            <!-- Cute Beak -->
+            <path d="M27 38l5 6 5-6z" fill="#ed7d22" stroke="#b44d06" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-wordmark">MCDono</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Menu chính">
+          <ul class="nav-list" id="navList">
+            <li class="nav-item active"><a href="#top" data-i18n="nav_home">TRANG CHỦ</a></li>
+            <li class="nav-item"><a href="#xin-chao" data-i18n="nav_about">VỀ MCDONO</a></li>
+            <li class="nav-item has-mega" id="menuNavItem">
+              <a href="#an-gi-hom-nay" class="menu-trigger" data-i18n="nav_menu">THỰC ĐƠN</a>
+              <!-- Blush-Pink Mega Menu -->
+              <div class="mega-menu" id="megaMenu">
+                <div class="mega-grid" id="megaGrid"></div>
+              </div>
+            </li>
+            <li class="nav-item"><a href="#heroCarousel" data-i18n="nav_promo">KHUYẾN MÃI</a></li>
+            <li class="nav-item"><a href="#dich-vu" data-i18n="nav_service">DỊCH VỤ</a></li>
+            <li class="nav-item"><a href="#tin-tuc" data-i18n="nav_news">TIN TỨC</a></li>
+            <li class="nav-item"><a href="#tim-cua-hang" data-i18n="nav_stores">CỬA HÀNG</a></li>
+            <li class="nav-item"><a href="#footer" data-i18n="nav_contact">LIÊN HỆ</a></li>
+            <li class="nav-item"><a href="#tin-tuc" data-i18n="nav_careers">TUYỂN DỤNG</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="header-cart-btn" id="headerCartBtn" aria-label="Giỏ hàng">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12L8.1 12h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 14.37 5.48 16 7 16h12v-2H7.42c-.14 0-.25-.11-.26-.25z"/>
+            </svg>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-head">
+        <span class="brand-wordmark">MCDono</span>
+        <button type="button" class="close-drawer" id="closeMobileDrawer" aria-label="Đóng menu">×</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#top" class="mobile-nav-link">TRANG CHỦ</a></li>
+        <li><a href="#xin-chao" class="mobile-nav-link">VỀ MCDONO</a></li>
+        <li><a href="#an-gi-hom-nay" class="mobile-nav-link open-menu-modal">THỰC ĐƠN</a></li>
+        <li><a href="#heroCarousel" class="mobile-nav-link">KHUYẾN MÃI</a></li>
+        <li><a href="#dich-vu" class="mobile-nav-link">DỊCH VỤ</a></li>
+        <li><a href="#tin-tuc" class="mobile-nav-link">TIN TỨC</a></li>
+        <li><a href="#tim-cua-hang" class="mobile-nav-link">CỬA HÀNG</a></li>
+        <li><a href="#footer" class="mobile-nav-link">LIÊN HỆ</a></li>
+      </ul>
+      <div class="mobile-drawer-auth" id="mobileDrawerAuth">
+        <button type="button" class="btn btn-red auth-link" data-auth="login">ĐĂNG NHẬP</button>
+        <button type="button" class="btn btn-yellow auth-link" data-auth="register">ĐĂNG KÝ</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero Banner Carousel -->
+    <section class="hero-section" id="heroCarousel" aria-label="Khuyến mãi nổi bật">
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Slide 1 -->
+          <article class="hero-slide slide-noel">
+            <div class="slide-inner">
+              <div class="slide-copy">
+                <span class="slide-tag">ƯU ĐÃI MÙA LỄ HỘI</span>
+                <h1>TIỆC GÀ GIÒN<br />SUM VẦY</h1>
+                <p>Combo Gà Giòn Hạnh Phúc + Mỳ Ý MCDono + Nước ngọt siêu hời cho cả nhà.</p>
+                <button type="button" class="btn btn-yellow open-order-btn" data-category="combo">
+                  ĐẶT NGAY — CHỈ TỪ 145.000Đ
+                </button>
+              </div>
+              <div class="slide-visual">
+                <img src="chickenjoy.jpg" alt="Gà Giòn Hạnh Phúc MCDono" />
+                <div class="price-burst">
+                  <span>145K</span>
+                  <small>COMBO</small>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2 -->
+          <article class="hero-slide slide-burger">
+            <div class="slide-inner">
+              <div class="slide-copy">
+                <span class="slide-tag">SIÊU PHẨM MỚI</span>
+                <h1>BURGER GÀ<br />GIÒN TAN</h1>
+                <p>Phi-lê gà chiên giòn rụm kết hợp sốt kem béo ngậy, rau tươi mát lành.</p>
+                <button type="button" class="btn btn-red open-order-btn" data-category="burger">
+                  THỬ NGAY 35.000Đ/CÁI
+                </button>
+              </div>
+              <div class="slide-visual">
+                <img src="spicy-chicken.jpg" alt="Burger Gà Giòn Tan" />
+                <div class="price-burst yellow-burst">
+                  <span>35.000đ</span>
+                  <small>/ CÁI</small>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 3 -->
+          <article class="hero-slide slide-spaghetti">
+            <div class="slide-inner">
+              <div class="slide-copy">
+                <span class="slide-tag">MÓN ĐƯỢC YÊU THÍCH NHẤT</span>
+                <h1>MỲ Ý MCDONO<br />ĐẬM VỊ!</h1>
+                <p>Sốt bò băm đặc trưng sánh mịn cùng xúc xích thái lát và phô mai thơm béo.</p>
+                <button type="button" class="btn btn-red open-order-btn" data-category="spaghetti">
+                  ĐẶT MỲ Ý 35.000Đ
+                </button>
+              </div>
+              <div class="slide-visual">
+                <img src="spaghetti.jpg" alt="Mỳ Ý MCDono" />
+                <div class="price-burst">
+                  <span>35.000đ</span>
+                  <small>/ PHẦN</small>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 4 -->
+          <article class="hero-slide slide-spicy">
+            <div class="slide-inner">
+              <div class="slide-copy">
+                <span class="slide-tag">BÙNG NỔ VỊ GIÁC</span>
+                <h1>GÀ SỐT CAY<br />NỒNG NÀN</h1>
+                <p>Lớp da giòn rụm áo sốt ớt cay nồng hấp dẫn, ăn một lần là ghiền ngay.</p>
+                <button type="button" class="btn btn-yellow open-order-btn" data-category="spicy">
+                  ĐẶT GÀ SỐT CAY
+                </button>
+              </div>
+              <div class="slide-visual">
+                <img src="spicy-chicken.jpg" alt="Gà Sốt Cay Nồng" />
+                <div class="price-burst yellow-burst">
+                  <span>35.000đ</span>
+                  <small>/ MIẾNG</small>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 5 -->
+          <article class="hero-slide slide-dessert">
+            <div class="slide-inner">
+              <div class="slide-copy">
+                <span class="slide-tag">NGỌT NGÀO MÁT LẠNH</span>
+                <h1>TRÁNG MIỆNG<br />MCDONO</h1>
+                <p>Kem Sundae Sô-cô-la mát lạnh & Bánh Xoài Đào giòn tan thơm lừng.</p>
+                <button type="button" class="btn btn-yellow open-order-btn" data-category="dessert">
+                  KHÁM PHÁ NGAY
+                </button>
+              </div>
+              <div class="slide-visual">
+                <img src="dessert.jpg" alt="Món tráng miệng MCDono" />
+                <div class="price-burst">
+                  <span>15.000đ</span>
+                  <small>CHỈ TỪ</small>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" class="carousel-arrow prev" id="prevSlide" aria-label="Slide trước">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="carousel-arrow next" id="nextSlide" aria-label="Slide tiếp theo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Chọn banner"></div>
+    </section>
+
+    <!-- 2. Delivery / Pickup Mode Switcher & Search Bar -->
+    <section class="delivery-bar-section">
+      <div class="delivery-tabs" role="tablist">
+        <button type="button" class="delivery-pill active" data-mode="delivery" id="tabDelivery" data-i18n="delivery_tab">
+          GIAO HÀNG TẬN NƠI
+        </button>
+        <button type="button" class="delivery-pill" data-mode="pickup" id="tabPickup" data-i18n="pickup_tab">
+          ĐẶT ĐẾN LẤY
+        </button>
+      </div>
+
+      <form class="delivery-search-form" id="deliverySearchForm">
+        <input
+          type="text"
+          id="deliveryAddressInput"
+          placeholder="Nhập địa chỉ giao hàng"
+          aria-label="Nhập địa chỉ giao hàng"
+        />
+        <button type="submit" class="search-circle-btn" aria-label="Tìm kiếm địa chỉ">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- 3. Today's Menu / "Ăn Gì Hôm Nay" -->
+    <section class="today-menu-section" id="an-gi-hom-nay">
+      <div class="today-intro-col">
+        <svg class="intro-mascot" viewBox="0 0 64 64" width="74" height="74" aria-hidden="true">
+          <circle cx="32" cy="34" r="24" fill="#fff"/>
+          <path d="M26 15c0-5 5-7 7-3 2-5 8-3 7 3 3-2 6 2 3 5H24c-3-3 0-7 2-5z" fill="#e31837"/>
+          <circle cx="32" cy="36" r="18" fill="#ffc522"/>
+          <circle cx="25" cy="34" r="2.8" fill="#2b1708"/>
+          <circle cx="39" cy="34" r="2.8" fill="#2b1708"/>
+          <ellipse cx="20" cy="38" rx="3" ry="1.8" fill="#ff758f"/>
+          <ellipse cx="44" cy="38" rx="3" ry="1.8" fill="#ff758f"/>
+          <path d="M27 38l5 6 5-6z" fill="#ed7d22" stroke="#b44d06" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <h2 data-i18n="today_title">ĂN GÌ<br />HÔM NAY</h2>
+        <p data-i18n="today_desc">
+          Thực đơn MCDono đa dạng và hấp dẫn, mang đến thật nhiều lựa chọn ngon miệng cho bạn, gia đình và bạn bè.
+        </p>
+        <button type="button" class="btn btn-yellow open-order-btn" data-category="all">
+          XEM TOÀN BỘ THỰC ĐƠN
+        </button>
+      </div>
+
+      <article class="today-card active-card" data-category="chickenjoy">
+        <img src="chickenjoy.jpg" alt="Gà Giòn Hạnh Phúc" />
+        <div class="today-card-overlay">
+          <h3>GÀ GIÒN<br />HẠNH PHÚC</h3>
+          <button type="button" class="btn btn-yellow open-order-btn" data-category="chickenjoy">ĐẶT HÀNG</button>
+        </div>
+      </article>
+
+      <article class="today-card" data-category="spicy">
+        <img src="spicy-chicken.jpg" alt="Gà Sốt Cay Nồng" />
+        <div class="today-card-overlay">
+          <h3>GÀ SỐT<br />CAY NỒNG</h3>
+          <button type="button" class="btn btn-yellow open-order-btn" data-category="spicy">ĐẶT HÀNG</button>
+        </div>
+      </article>
+
+      <article class="today-card" data-category="spaghetti">
+        <img src="spaghetti.jpg" alt="Mỳ Ý MCDono" />
+        <div class="today-card-overlay">
+          <h3>MỲ Ý<br />MCDONO</h3>
+          <button type="button" class="btn btn-yellow open-order-btn" data-category="spaghetti">ĐẶT HÀNG</button>
+        </div>
+      </article>
+
+      <article class="today-card" data-category="dessert">
+        <img src="dessert.jpg" alt="Món Tráng Miệng" />
+        <div class="today-card-overlay">
+          <h3>MÓN TRÁNG<br />MIỆNG</h3>
+          <button type="button" class="btn btn-yellow open-order-btn" data-category="dessert">ĐẶT HÀNG</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. Services / "DỊCH VỤ" -->
+    <section class="services-section" id="dich-vu">
+      <div class="container">
+        <h2 class="section-title red-title" data-i18n="service_title">DỊCH VỤ</h2>
+        <p class="section-subtitle" data-i18n="service_sub">
+          TẬN HƯỞNG NHỮNG KHOẢNH KHẮC TRỌN VẸN CÙNG MCDONO
+        </p>
+
+        <div class="services-grid">
+          <div class="service-item">
+            <div class="service-badge badge-blue">
+              <svg viewBox="0 0 80 80" width="96" height="96" aria-hidden="true">
+                <circle cx="40" cy="40" r="36" fill="#2196f3"/>
+                <rect x="26" y="18" width="28" height="44" rx="5" fill="#fff"/>
+                <circle cx="40" cy="36" r="9" fill="#e31837"/>
+                <path d="M40 31v6l4 2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <rect x="33" y="51" width="14" height="4" rx="2" fill="#ffc522"/>
+              </svg>
+            </div>
+            <h3>LẤY TẠI CỬA HÀNG</h3>
+            <button type="button" class="btn btn-red service-detail-btn" data-service="pickup">XEM THÊM</button>
+          </div>
+
+          <div class="service-item">
+            <div class="service-badge badge-green">
+              <svg viewBox="0 0 80 80" width="96" height="96" aria-hidden="true">
+                <circle cx="40" cy="40" r="36" fill="#52b788"/>
+                <circle cx="28" cy="32" r="10" fill="#ffc522"/>
+                <circle cx="50" cy="28" r="11" fill="#e31837"/>
+                <path d="M28 42v18M50 39v21" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M25 22l5-6 5 6z" fill="#fff"/>
+              </svg>
+            </div>
+            <h3>ĐẶT TIỆC SINH NHẬT</h3>
+            <button type="button" class="btn btn-red service-detail-btn" data-service="party">XEM THÊM</button>
+          </div>
+
+          <div class="service-item">
+            <div class="service-badge badge-red">
+              <svg viewBox="0 0 80 80" width="96" height="96" aria-hidden="true">
+                <circle cx="40" cy="40" r="36" fill="#e31837"/>
+                <circle cx="40" cy="34" r="15" fill="#ffc522"/>
+                <circle cx="35" cy="33" r="2.2" fill="#2b1708"/>
+                <circle cx="45" cy="33" r="2.2" fill="#2b1708"/>
+                <path d="M36 37l4 5 4-5z" fill="#ed7d22"/>
+                <rect x="20" y="51" width="40" height="11" rx="5.5" fill="#fff"/>
+                <text x="40" y="59" text-anchor="middle" font-size="8" font-weight="800" fill="#e31837">KIDS CLUB</text>
+              </svg>
+            </div>
+            <h3>MCDONO KIDS CLUB</h3>
+            <button type="button" class="btn btn-red service-detail-btn" data-service="kidclub">XEM THÊM</button>
+          </div>
+
+          <div class="service-item">
+            <div class="service-badge badge-orange">
+              <svg viewBox="0 0 80 80" width="96" height="96" aria-hidden="true">
+                <rect x="14" y="14" width="52" height="52" rx="12" transform="rotate(45 40 40)" fill="#f37021"/>
+                <rect x="24" y="28" width="32" height="24" rx="4" fill="#fff"/>
+                <path d="M24 35h32M34 28v24M46 28v24" stroke="#e31837" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <h3>ĐƠN HÀNG LỚN</h3>
+            <button type="button" class="btn btn-red service-detail-btn" data-service="bigorder">XEM THÊM</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Welcome Banner / "MCDONO, XIN CHÀO" -->
+    <section class="welcome-section" id="xin-chao">
+      <div class="welcome-food-left" aria-hidden="true">
+        <img src="spaghetti.jpg" alt="" />
+      </div>
+      <div class="welcome-content">
+        <h2 class="section-title red-title">MCDONO, XIN CHÀO!</h2>
+        <p>
+          Chúng tôi là MCDono Việt Nam với hơn 180 cửa hàng trên khắp cả nước, mong muốn đem đến niềm vui
+          ẩm thực cho mọi gia đình Việt bằng những món gà giòn rụm chất lượng tuyệt hảo và mức giá hợp lý.
+        </p>
+        <button type="button" class="btn btn-red open-order-btn" data-category="chickenjoy">ĐẶT HÀNG</button>
+      </div>
+      <div class="welcome-food-right" aria-hidden="true">
+        <img src="chickenjoy.jpg" alt="" />
+      </div>
+    </section>
+
+    <!-- 6. Store Locator / "TÌM CỬA HÀNG" -->
+    <section class="store-locator-section" id="tim-cua-hang">
+      <div class="locator-bar">
+        <h2 data-i18n="store_title">TÌM CỬA HÀNG</h2>
+        <form class="locator-form" id="locatorForm">
+          <select id="provinceSelect" aria-label="Chọn tỉnh thành">
+            <option value="">Chọn tỉnh thành</option>
+          </select>
+          <select id="districtSelect" aria-label="Chọn quận huyện" disabled>
+            <option value="">Chọn quận huyện</option>
+          </select>
+          <button type="submit" class="btn btn-red" data-i18n="search_btn">TÌM KIẾM</button>
+        </form>
+      </div>
+      <div class="locator-results" id="locatorResults" hidden></div>
+    </section>
+
+    <!-- 7. News / "TIN TỨC" -->
+    <section class="news-section" id="tin-tuc">
+      <div class="container">
+        <h2 class="section-title red-title" data-i18n="news_title">TIN TỨC</h2>
+        <div class="news-grid" id="newsGrid"></div>
+        <div class="news-more-wrap">
+          <button type="button" class="btn btn-red" id="newsMoreBtn">XEM THÊM</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-col footer-company">
+        <div class="footer-brand">
+          <svg class="mascot-svg" viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+            <circle cx="32" cy="34" r="24" fill="#fff"/>
+            <path d="M26 15c0-5 5-7 7-3 2-5 8-3 7 3 3-2 6 2 3 5H24c-3-3 0-7 2-5z" fill="#e31837"/>
+            <circle cx="32" cy="36" r="18" fill="#ffc522"/>
+            <circle cx="25" cy="34" r="2.8" fill="#2b1708"/>
+            <circle cx="39" cy="34" r="2.8" fill="#2b1708"/>
+            <path d="M27 38l5 6 5-6z" fill="#ed7d22" stroke="#b44d06" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <strong>CÔNG TY TNHH MCDONO VIỆT NAM</strong>
+            <p>Địa chỉ: Tầng 12, Tòa nhà Sunrise Tower, số 188 Nguyễn Văn Trỗi, Quận Phú Nhuận, TP. Hồ Chí Minh</p>
+            <p>Điện thoại: (028) 3844 6868</p>
+            <p>Tổng đài: 1900-6868</p>
+            <p>Mã số thuế: 0312998877</p>
+            <p>Ngày cấp: 20/05/2018 – Nơi cấp: Cục Thuế TP. Hồ Chí Minh</p>
+            <p>Hộp thư góp ý: cskh@mcdono.vn</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col footer-hotline">
+        <a href="tel:19006868" class="hotline-box">
+          <div class="hotline-phone">
+            <span class="phone-badge">📞</span>
+            <strong>1900-6868</strong>
+          </div>
+          <span class="hotline-pill">GIAO HÀNG TẬN NƠI</span>
+        </a>
+
+        <ul class="footer-links">
+          <li><a href="#footer">Liên hệ</a></li>
+          <li><a href="#footer">Chính sách và quy định chung</a></li>
+          <li><a href="#footer">Chính sách thanh toán khi đặt hàng</a></li>
+          <li><a href="#footer">Chính sách hoạt động</a></li>
+          <li><a href="#footer">Chính sách bảo mật thông tin</a></li>
+          <li><a href="#footer">Chính sách cookie</a></li>
+          <li><a href="#footer">Thông tin vận chuyển và giao nhận</a></li>
+          <li><a href="#footer">Hướng dẫn đặt phần ăn</a></li>
+          <li><a href="admin.html" style="color:#ffc522;font-weight:700;">🔐 Trang Quản Trị (Admin)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-connect">
+        <h4>HÃY KẾT NỐI VỚI CHÚNG TÔI</h4>
+        <div class="social-row">
+          <a href="#footer" class="social-fb" aria-label="Facebook MCDono Việt Nam">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+        </div>
+
+        <div class="bct-badge">
+          <span class="bct-check">✓</span>
+          <div>
+            <strong>ĐÃ THÔNG BÁO</strong>
+            <small>BỘ CÔNG THƯƠNG</small>
+          </div>
+        </div>
+
+        <hr class="footer-divider" />
+
+        <h4>TẢI ỨNG DỤNG ĐẶT HÀNG VỚI NHIỀU ƯU ĐÃI HƠN</h4>
+        <div class="app-badges">
+          <a href="#footer" class="store-badge">▶ Google Play</a>
+          <a href="#footer" class="store-badge"> App Store</a>
+        </div>
+
+        <button type="button" class="cookie-settings-btn" id="openCookieSettings">Cài Đặt Cookies</button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 MCDono Việt Nam</p>
+    </div>
+  </footer>
+
+  <!-- Floating Right-Edge FEEDBACK Tab -->
+  <button type="button" class="floating-feedback-tab" id="feedbackTab">GÓP Ý</button>
+
+  <!-- Floating Cart Pill (Quick Access) -->
+  <button type="button" class="floating-cart-pill" id="floatingCartPill" hidden>
+    <span>🛒 Giỏ hàng (<strong id="floatingCartCount">0</strong>)</span>
+    <span id="floatingCartTotal">0đ</span>
+  </button>
+
+  <!-- Cookie Consent Bar -->
+  <div class="cookie-bar" id="cookieBar">
+    <p>
+      Trang web này sử dụng cookie để cải thiện trải nghiệm mua sắm và cá nhân hóa ưu đãi MCDono dành cho bạn.
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-red btn-sm" id="acceptCookieBtn">Chấp nhận Cookie</button>
+      <button type="button" class="btn btn-outline-light btn-sm" id="rejectCookieBtn">Từ chối</button>
+      <button type="button" class="cookie-close" id="closeCookieBtn" aria-label="Đóng">×</button>
+    </div>
+  </div>
+
+  <!-- Interactive Menu & Ordering Modal -->
+  <div class="modal-backdrop" id="menuModal" hidden>
+    <div class="modal-dialog modal-xl" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="menuModalTitle">THỰC ĐƠN MCDONO</h2>
+          <p class="modal-subtitle">Chọn món ngon yêu thích và thêm ngay vào giỏ hàng</p>
+        </div>
+        <div class="modal-header-right">
+          <button type="button" class="btn btn-yellow btn-sm" id="modalViewCartBtn">
+            🛒 Giỏ hàng (<span id="modalCartCount">0</span>)
+          </button>
+          <button type="button" class="modal-close" data-close="menuModal" aria-label="Đóng">×</button>
+        </div>
+      </div>
+
+      <div class="menu-category-tabs" id="menuCategoryTabs"></div>
+      <div class="menu-items-grid" id="menuItemsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="modal-backdrop" id="cartDrawerBackdrop" hidden>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Giỏ hàng của bạn">
+      <div class="cart-drawer-head">
+        <h3>🛒 GIỎ HÀNG CỦA BẠN</h3>
+        <button type="button" class="modal-close" data-close="cartDrawerBackdrop" aria-label="Đóng">×</button>
+      </div>
+
+      <div class="cart-mode-banner" id="cartModeBanner">
+        Hình thức: <strong>Giao hàng tận nơi</strong>
+      </div>
+
+      <div class="cart-items-list" id="cartItemsList"></div>
+
+      <div class="cart-drawer-foot">
+        <div class="cart-summary-row">
+          <span>Tạm tính:</span>
+          <strong id="cartSubtotal">0đ</strong>
+        </div>
+        <div class="cart-summary-row">
+          <span>Phí giao hàng:</span>
+          <strong id="cartShipping">0đ</strong>
+        </div>
+        <div class="cart-summary-row total-row">
+          <span>Tổng cộng:</span>
+          <strong id="cartGrandTotal">0đ</strong>
+        </div>
+        <button type="button" class="btn btn-red btn-block" id="checkoutBtn">ĐẶT HÀNG NGAY</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- General Info / Auth / Feedback / News Modal -->
+  <div class="modal-backdrop" id="infoModal" hidden>
+    <div class="modal-dialog modal-md" id="infoModalDialog" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="modal-header">
+        <h2 id="infoModalTitle">Thông tin</h2>
+        <button type="button" class="modal-close" data-close="infoModal" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>

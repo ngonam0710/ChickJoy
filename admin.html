@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCDono Admin — Hệ Thống Quản Trị</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Roboto:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --red: #e31837;
+      --red-dark: #b9102a;
+      --yellow: #ffc522;
+      --cream: #f4ede3;
+      --brown: #42210b;
+      --bg: #f7f4ef;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg);
+      color: #222;
+    }
+    .admin-header {
+      background: var(--red);
+      color: #fff;
+      border-top: 5px solid var(--yellow);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .admin-brand span.badge {
+      background: var(--yellow);
+      color: var(--brown);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-yellow { background: var(--yellow); color: var(--brown); }
+    .btn-outline { background: rgba(255,255,255,0.18); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+    .container {
+      max-width: 1280px;
+      margin: 26px auto;
+      padding: 0 20px;
+    }
+    .login-card {
+      max-width: 430px;
+      margin: 70px auto;
+      background: #fff;
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.1);
+      border-top: 6px solid var(--red);
+    }
+    .login-card h1 {
+      font-family: 'Baloo 2', sans-serif;
+      color: var(--red);
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 5px;
+      color: var(--brown);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: #fff;
+      padding: 18px 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-left: 5px solid var(--red);
+    }
+    .kpi-card small { color: #666; font-weight: 700; text-transform: uppercase; font-size: 0.75rem; }
+    .kpi-card .kpi-val {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--brown);
+      margin-top: 4px;
+    }
+    .tabs-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 99px;
+      border: 1px solid #e2d6c6;
+      background: #fff;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--brown);
+    }
+    .tab-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .panel {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--cream);
+      color: var(--brown);
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .st-pending { background: #fff3cd; color: #856404; }
+    .st-preparing { background: #ffe5d0; color: #b84b00; }
+    .st-delivering { background: #d1ecf1; color: #0c5460; }
+    .st-completed { background: #d4edda; color: #155724; }
+    .st-cancelled { background: #f8d7da; color: #721c24; }
+
+    .add-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: var(--cream);
+      border-radius: 12px;
+      align-items: end;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1f2937;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border-left: 5px solid var(--yellow);
+      font-weight: 600;
+      z-index: 999;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-brand">
+      <span>🍗 MCDono</span>
+      <span class="badge">ADMIN PORTAL</span>
+    </div>
+    <div class="header-right">
+      <a href="/" class="btn btn-outline btn-sm">🏠 Xem Trang Bán Hàng</a>
+      <button type="button" class="btn btn-yellow btn-sm" id="adminLogoutBtn" hidden>Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Admin Login -->
+    <section class="login-card" id="adminLoginSection">
+      <h1>ĐĂNG NHẬP QUẢN TRỊ</h1>
+      <p style="color:#666;font-size:0.9rem;margin:0 0 18px;">Truy cập hệ thống quản lý đơn hàng, thực đơn và khách hàng MCDono.</p>
+      <form id="adminLoginForm">
+        <div id="adminLoginErr" style="color:#e31837;font-weight:700;margin-bottom:10px;" hidden></div>
+        <div class="form-group">
+          <label>Email Quản trị</label>
+          <input type="text" id="adminContact" required placeholder="admin@mcdono.vn" />
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <input type="password" id="adminPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-red" style="width:100%;justify-content:center;">ĐĂNG NHẬP HỆ THỐNG</button>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="adminDashboard" hidden>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <small>Tổng doanh thu</small>
+          <div class="kpi-val" id="kpiRevenue">0đ</div>
+        </div>
+        <div class="kpi-card">
+          <small>Tổng đơn hàng</small>
+          <div class="kpi-val" id="kpiOrders">0</div>
+        </div>
+        <div class="kpi-card">
+          <small>Đơn đang xử lý</small>
+          <div class="kpi-val" id="kpiPending">0</div>
+        </div>
+        <div class="kpi-card">
+          <small>Khách hàng / Món ăn</small>
+          <div class="kpi-val" id="kpiUsersMenu">0 / 0</div>
+        </div>
+      </div>
+
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-tab="orders">📦 Quản lý Đơn hàng</button>
+        <button type="button" class="tab-btn" data-tab="menu">🍗 Quản lý Thực đơn</button>
+        <button type="button" class="tab-btn" data-tab="users">👥 Khách hàng & Góp ý</button>
+        <button type="button" class="btn btn-yellow btn-sm" id="refreshAllBtn" style="margin-left:auto;">↻ Làm mới dữ liệu</button>
+      </div>
+
+      <!-- Tab: Orders -->
+      <div class="panel" id="tabOrders">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-family:'Baloo 2',sans-serif;color:var(--red);">Danh Sách Đơn Hàng</h2>
+          <select id="orderStatusFilter" style="padding:8px 12px;border-radius:8px;border:1px solid #ddd;">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="pending">Chờ xác nhận</option>
+            <option value="preparing">Đang chế biến</option>
+            <option value="delivering">Đang giao</option>
+            <option value="completed">Hoàn thành</option>
+            <option value="cancelled">Đã hủy</option>
+          </select>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Mã Đơn</th>
+              <th>Khách Hàng</th>
+              <th>Món Đặt</th>
+              <th>Thanh Toán</th>
+              <th>Tổng Tiền</th>
+              <th>Trạng Thái</th>
+              <th>Cập Nhật</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Tab: Menu -->
+      <div class="panel" id="tabMenu" hidden>
+        <h2 style="margin:0 0 14px;font-family:'Baloo 2',sans-serif;color:var(--red);">Quản Lý Thực Đơn</h2>
+        <form class="add-menu-grid" id="addMenuForm">
+          <div class="form-group" style="margin:0;">
+            <label>Tên món mới *</label>
+            <input type="text" id="newItemName" required placeholder="VD: Gà Giòn Phô Mai" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Danh mục</label>
+            <select id="newItemCategory">
+              <option value="combo">Combo Bán Chạy</option>
+              <option value="chickenjoy">Gà Giòn Hạnh Phúc</option>
+              <option value="spaghetti">Mỳ Ý MCDono</option>
+              <option value="spicy">Gà Sốt Cay Nồng</option>
+              <option value="burger">Burger / Cơm</option>
+              <option value="sides">Phần Ăn Phụ</option>
+              <option value="dessert">Món Tráng Miệng</option>
+              <option value="drinks">Thức Uống</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Giá bán (VNĐ) *</label>
+            <input type="number" id="newItemPrice" required min="1000" step="1000" value="39000" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Hình ảnh</label>
+            <select id="newItemImg">
+              <option value="chickenjoy.jpg">chickenjoy.jpg</option>
+              <option value="spicy-chicken.jpg">spicy-chicken.jpg</option>
+              <option value="spaghetti.jpg">spaghetti.jpg</option>
+              <option value="dessert.jpg">dessert.jpg</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Mô tả ngắn</label>
+            <input type="text" id="newItemDesc" placeholder="Mô tả món ăn..." />
+          </div>
+          <button type="submit" class="btn btn-red">+ Thêm Món</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Ảnh</th>
+              <th>Tên Món</th>
+              <th>Danh Mục</th>
+              <th>Giá Bán</th>
+              <th>Trạng Thái</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody id="menuTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Tab: Users & Feedbacks -->
+      <div class="panel" id="tabUsers" hidden>
+        <h2 style="margin:0 0 14px;font-family:'Baloo 2',sans-serif;color:var(--red);">Khách Hàng Đã Đăng Ký</h2>
+        <table style="margin-bottom:28px;">
+          <thead>
+            <tr>
+              <th>Họ Tên</th>
+              <th>Liên Hệ</th>
+              <th>Địa Chỉ</th>
+              <th>Vai Trò</th>
+              <th>Ngày Tạo</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+
+        <h2 style="margin:0 0 14px;font-family:'Baloo 2',sans-serif;color:var(--red);">Góp Ý Từ Khách Hàng</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Khách Hàng</th>
+              <th>Cửa Hàng</th>
+              <th>Nội Dung</th>
+              <th>Thời Gian</th>
+            </tr>
+          </thead>
+          <tbody id="feedbacksTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
